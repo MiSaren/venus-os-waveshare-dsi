@@ -174,8 +174,11 @@ A firmware update removes gui-v2 again. The script then repeats these steps
 automatically, and the classic UI is shown until it is done. If the feed is not
 reachable, it retries for an hour and then again at the next boot.
 
-gui-v2 draws in software, because the Pi image has no GPU drivers. On the Pi 4
-it felt smooth in testing and used about 0 % CPU when idle.
+gui-v2 draws in software (Qt `linuxfb`), because the Pi image has no GPU
+drivers. It runs smoothly on the Pi 4. Measured over 60 s on v3.86 (gui-v2
+1.3.29): about 5.5 % of one core with the screen on and a power-flow animation
+running all the time, and about 1.5 % with the screen blanked. On a portrait
+panel `fbrotate` (below) adds its own share.
 
 ### Dialogs and the landscape framebuffer
 
@@ -193,8 +196,9 @@ This setup does that in software:
 - Qt rotates the touch coordinates with `QT_QPA_EVDEV_TOUCHSCREEN_PARAMETERS=rotate=270`.
 - The script only changes the gui-v2 service file in `/service`, which is a ramdisk. The only other change to gui-v2 is the bind mounts of the patched QML copies (see [On-screen keyboard](#on-screen-keyboard)).
 
-Measured on the Pi 4: `fbrotate` uses about 2 % of one core with the screen on
-and idle, 0 % with the screen off, and around 10 % while the UI animates.
+Measured on the Pi 4: `fbrotate` uses about 2 % of one core while the picture
+does not change, 7 to 10 % while the UI animates (7 % with a power-flow
+animation running all the time on v3.86), and 0 % with the screen off.
 Create `/data/waveshare-display/no-landscape-fb` to disable this, so that gui-v2
 rotates itself again.
 
