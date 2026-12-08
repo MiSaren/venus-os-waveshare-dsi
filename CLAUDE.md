@@ -1,18 +1,19 @@
 # CLAUDE.md
 
-Julkinen: Waveshare RPI-HMI-7A -näytön tuki Venus OS:lle.
+Waveshare RPI-HMI-7A display support for Venus OS on a Raspberry Pi 4: kernel modules, device
+tree overlays, boot script, installer and the optional gui-v2 setup. Details: README.md.
 
-Tarkempi kuvaus: README.md. Koko järjestelmän yleiskuva ja aloitusohje: ONBOARDING.md
-(repossa venus-os-home-server).
-
-## Säännöt (koko venus-os-projekti)
-- Vastaa suomeksi, koodi, kommentit ja README englanniksi.
-- Ei commitointia, pushausta, tägiä tai releasea ilman käyttäjän lupaa. Työ omassa haarassa
-  ja pull request; main-haaraan ei pushata suoraan.
-- Ei oikeaa sijaintia reposeihin. Testeissä ja esimerkeissä käytetään keksittyä 59.8752 N 24.6375 E.
-  Tarkista ennen pushausta: grep koordinaateille.
-- Ei salaisuuksia reposeihin (tokenit, salasanat, VRM-/Telegram-avaimet, BLE-avaimet, IP:t).
-  Ne ovat salasanamanagerissa.
-- Venus OS:n juuri on vain luku. Asennukset ovat /data/-alla ja säilyvät firmware-päivityksissä.
-- Pi:lle (veneen laite) ei deployata eikä ajeta mitään ilman Mikon lupaa. Kehitys ja testit paikallisesti.
-- Dokumentaatio kuvaa nykytilan: ei vanhoja vaihtoehtoja tai korvattuja laitteita.
+## Working here
+- Code, comments and documentation in English. License: GPL-2.0 (derived from the Linux kernel).
+- Build: `scripts/prepare-kernel.sh` prepares the Venus kernel tree in `kernel-src/`, then
+  `make -C driver dist` builds the release tarball.
+- No commit, push, tag or release without the maintainer's OK. Work in a branch and open a pull
+  request; nothing is pushed to `main` directly.
+- `private/` and `private_refs/` hold local notes and device logs with MAC and IP addresses. They
+  stay out of git and are not quoted in commits, issues or pull requests.
+- No secrets in the repository: tokens, passwords, IP addresses.
+- Venus OS's root filesystem is read-only: everything lives under `/data/` and survives firmware
+  updates.
+- Nothing is installed or run on a live GX device without its owner's OK; develop and build
+  locally.
+- Documentation describes the current state, not old alternatives.
