@@ -22,7 +22,7 @@ setup, so the values are empty.*
 | | Tested with |
 |---|---|
 | Hardware | Waveshare RPI-HMI-7A: Raspberry Pi 4B (2 GB) + 7" 720×1280 DSI panel (ILI9881C), Goodix GT9271 touch, panel MCU at I²C 0x45 |
-| Venus OS | v3.85 `raspberrypi4`, normal and large image |
+| Venus OS | v3.86 `raspberrypi4`, normal and large image |
 | Kernel | `5.10.110` (`5.10.110-rpi-venus-8`, 32-bit ARMv7) |
 
 What works:
@@ -40,7 +40,7 @@ What is untested:
 
 ## Why it does not work out of the box
 
-- **Old kernel.** Venus OS for the Pi 4 uses kernel 5.10.110. As of v3.85 this is the same in every feed channel (release, candidate, testing, develop). The Waveshare DSI-TOUCH v2 panel driver and its panel-MCU driver exist only in the Raspberry Pi kernel 6.12 and later: [raspberrypi/linux#6566](https://github.com/raspberrypi/linux/pull/6566), with fixes in [#7414](https://github.com/raspberrypi/linux/pull/7414).
+- **Old kernel.** Venus OS for the Pi 4 uses kernel 5.10.110. As of v3.86 this is the same in every feed channel (release, candidate, testing, develop). The Waveshare DSI-TOUCH v2 panel driver and its panel-MCU driver exist only in the Raspberry Pi kernel 6.12 and later: [raspberrypi/linux#6566](https://github.com/raspberrypi/linux/pull/6566), with fixes in [#7414](https://github.com/raspberrypi/linux/pull/7414).
 - **No KMS overlays.** The Venus Pi 4 image ships no `vc4-kms-v3d*` overlays, so `dtoverlay=vc4-kms-v3d` in `config.txt` silently does nothing. The legacy firmware display stack only detects the official Raspberry Pi 7" display.
 - **No touch interrupt.** The Goodix touch controller has no interrupt line to the Pi, and the 5.10 `goodix` driver has no polling mode.
 - **Copying files from Raspberry Pi OS does not help.** Copying Waveshare's `.dtbo` gives an overlay without its drivers, and Raspberry Pi OS modules are built for a 6.x kernel.
@@ -258,7 +258,7 @@ originals:
   field above the keyboard.
 
 On a window with the layout's size both changes do nothing. The patch was made
-against gui-v2 v1.3.22. If it does not apply to a later version, the script
+against gui-v2 v1.3.29. If it does not apply to a later version, the script
 logs that and leaves the files unchanged.
 
 To switch back to the classic UI:
