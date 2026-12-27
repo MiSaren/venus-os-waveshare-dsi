@@ -213,7 +213,11 @@ if [ -d /service/gui-v2 ] && [ ! -f "$DIR/no-landscape-fb" ]; then
 			rm -rf "$fix"
 		fi
 	fi
-	[ "$restart_gui_v2" = 1 ] && [ -n "$(pidof venus-gui-v2)" ] && svc -t /service/gui-v2
+	if [ "$restart_gui_v2" = 1 ] && [ -n "$(pidof venus-gui-v2)" ]; then
+		svc -t /service/gui-v2
+		# a restarted gui-v2 takes the display to be on: if it was blank, touch would not wake it
+		[ -e "$BL/bl_power" ] && echo 0 > "$BL/bl_power"
+	fi
 fi
 
 # 7. New UI (gui-v2): not in the Raspberry Pi image and removed by firmware
